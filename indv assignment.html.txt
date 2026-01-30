@@ -1,0 +1,199 @@
+
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — About Me</title>
+  <meta name="description" content="Simple personal webpage containing name, bio, images and video." />
+  <style>
+    :root{
+      --bg:#0f1724; /* deep slate */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,var(--bg),#071027 120%); color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      padding:40px 20px;
+      display:flex; justify-content:center;
+    }
+    .container{width:100%; max-width:var(--maxw);} 
+
+    header{display:flex; gap:20px; align-items:center; margin-bottom:28px}
+    .logo{width:76px; height:76px; border-radius:14px; overflow:hidden; flex:0 0 76px; box-shadow:0 6px 20px rgba(0,0,0,0.6); background:linear-gradient(135deg,var(--accent),#2dd4bf)}
+    .logo img{width:100%; height:100%; object-fit:cover; display:block}
+    .title{flex:1}
+    .title h1{margin:0; font-size:22px}
+    .title p{margin:4px 0 0; color:var(--muted); font-size:14px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:var(--radius); padding:20px; box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+
+    .grid{display:grid; grid-template-columns: 320px 1fr; gap:20px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr} .sidebar{order:2}}
+
+    /* sidebar */
+    .sidebar{min-width:220px}
+    .profile-photo{width:100%; border-radius:12px; overflow:hidden; background:var(--glass); margin-bottom:12px}
+    .profile-photo img{width:100%; height:100%; object-fit:cover; display:block}
+    .meta{display:flex; gap:10px; align-items:center; margin-top:8px}
+    .meta .pill{background:rgba(255,255,255,0.03); padding:8px 10px; border-radius:999px; color:var(--muted); font-size:13px}
+
+    .bio{color:#d7e6fb; line-height:1.5; margin-top:12px}
+
+    /* main */
+    .main h2{margin-top:0}
+    .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px}
+    @media (max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
+    .gallery img{width:100%; display:block; border-radius:8px; cursor:pointer; height:110px; object-fit:cover}
+
+    .video-wrap{margin-top:14px}
+    .video-card{border-radius:12px; overflow:hidden; background:#061226}
+    .video-card video, .video-card iframe{width:100%; height:360px; display:block}
+    @media (max-width:720px){.video-card video, .video-card iframe{height:220px}}
+
+    /* contact & actions */
+    .actions{display:flex; gap:10px; margin-top:14px}
+    .btn{background:linear-gradient(90deg,var(--accent),#06b6d4); padding:10px 14px; border-radius:10px; color:white; text-decoration:none; font-weight:600; box-shadow:0 6px 18px rgba(124,58,237,0.16)}
+    .btn.ghost{background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted)}
+
+    footer{margin-top:18px; color:var(--muted); font-size:13px}
+
+    /* modal (lightbox) */
+    .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(2,6,23,0.75); z-index:2000}
+    .modal.open{display:flex}
+    .modal-content{max-width:1100px; width:94%; border-radius:12px; overflow:hidden}
+    .modal-content img, .modal-content video{width:100%; height:auto; display:block}
+    .close-x{position:absolute; right:18px; top:18px; background:rgba(255,255,255,0.06); padding:8px; border-radius:999px; cursor:pointer}
+
+    /* subtle focus */
+    a:focus, button:focus{outline:2px dashed rgba(124,58,237,0.6); outline-offset:3px}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo card">
+        <!-- Replace `images/profile.jpg` with your square profile photo -->
+        <img src="images/profile.jpg" alt="Profile photo">
+      </div>
+      <div class="title">
+        <h1>Your Name</h1>
+        <p>Designer • Filmmaker • Developer — replace with short tagline</p>
+      </div>
+      <div style="margin-left:auto; display:flex; gap:8px">
+        <a class="btn" href="#contact">Contact</a>
+        <a class="btn ghost" href="#about">About</a>
+      </div>
+    </header>
+
+    <main class="card grid">
+      <aside class="sidebar">
+        <div class="profile-photo">
+          <img src="images/profile-wide.jpg" alt="Profile wide photo">
+        </div>
+        <div class="meta">
+          <div class="pill">📍 Malaysia</div>
+          <div class="pill">✉️ you@example.com</div>
+        </div>
+        <div class="bio">
+          <strong>About me</strong>
+          <p style="margin:8px 0 0">Short bio: A paragraph about you. Replace this text with 2–3 sentences describing who you are, what you do, and what you care about. Keep it friendly and concise.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="files/CV.pdf" download>Download CV</a>
+          <a class="btn ghost" href="#gallery">Gallery</a>
+        </div>
+      </aside>
+
+      <section class="main">
+        <h2 id="about">Portfolio & Media</h2>
+        <p style="color:var(--muted); margin-top:4px">Click images to open lightbox. Replace the sample images in <code>images/</code> and the video in <code>video/</code>.</p>
+
+        <div class="gallery" id="gallery">
+          <img src="images/photo1.jpg" alt="Photo 1" data-full="images/photo1-large.jpg">
+          <img src="images/photo2.jpg" alt="Photo 2" data-full="images/photo2-large.jpg">
+          <img src="images/photo3.jpg" alt="Photo 3" data-full="images/photo3-large.jpg">
+          <img src="images/photo4.jpg" alt="Photo 4" data-full="images/photo4-large.jpg">
+          <img src="images/photo5.jpg" alt="Photo 5" data-full="images/photo5-large.jpg">
+          <img src="images/photo6.jpg" alt="Photo 6" data-full="images/photo6-large.jpg">
+        </div>
+
+        <div class="video-wrap">
+          <h3 style="margin-bottom:6px">Featured video</h3>
+          <div class="video-card">
+            <!-- Option A: Local video file (mp4). Replace the src with your file path -->
+            <video controls poster="video/poster.jpg">
+              <source src="video/myvideo.mp4" type="video/mp4">
+              Your browser does not support the video tag. You can also <a href="video/myvideo.mp4" download>download the video</a>.
+            </video>
+
+            <!-- Option B: Uncomment to use a YouTube embed instead (replace the src id) -->
+            <!--
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+            -->
+          </div>
+        </div>
+
+        <div id="contact" style="margin-top:18px;">
+          <h3>Contact</h3>
+          <p style="color:var(--muted)">Want to work together? Email <a href="mailto:you@example.com">you@example.com</a> or use the buttons above.</p>
+        </div>
+
+        <footer>
+          <small>Made with ❤️ — replace this page with your own content. Images & video are placeholders located in <code>/images</code> and <code>/video</code>.</small>
+        </footer>
+      </section>
+    </main>
+
+    <!-- lightbox modal -->
+    <div id="modal" class="modal" aria-hidden="true">
+      <button id="close" class="close-x" aria-label="Close">✕</button>
+      <div class="modal-content card" role="dialog" aria-modal="true">
+        <!-- content is injected by JS -->
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Basic lightbox for images and video: opens clicked image/video in modal
+    (function(){
+      const modal = document.getElementById('modal');
+      const content = modal.querySelector('.modal-content');
+      const closeBtn = document.getElementById('close');
+
+      function openWithHTML(html){
+        content.innerHTML = html;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+      }
+      function close(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); content.innerHTML=''; }
+
+      document.querySelectorAll('.gallery img').forEach(img=>{
+        img.addEventListener('click', ()=>{
+          const src = img.dataset.full || img.src;
+          openWithHTML('<img src="'+src+'" alt="'+(img.alt||'Image')+'">');
+        });
+      });
+
+      // Allow clicking a video to open (optional) — if you want to open the local video in the modal
+      const videoCard = document.querySelector('.video-card video');
+      if(videoCard){
+        videoCard.addEventListener('dblclick', ()=>{
+          const src = videoCard.querySelector('source')?.src || videoCard.src;
+          openWithHTML('<video controls autoplay src="'+src+'" style="width:100%; height:auto; display:block"></video>');
+        });
+      }
+
+      closeBtn.addEventListener('click', close);
+      modal.addEventListener('click', (e)=>{ if(e.target===modal) close(); });
+      document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') close(); });
+    })();
+  </script>
+</body>
+</html>

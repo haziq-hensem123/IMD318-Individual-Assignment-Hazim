@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Youtuber — Demo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#ff3b3b;
+  --dark:#0c1b2a;
+  --card-bg:#12263a;
+  --muted:#9fb3c8;
+  --bg1:#08131f;
+  --bg2:#12263a;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Inter,sans-serif;
+background:linear-gradient(150deg,var(--bg1),var(--bg2));
+color:#fff;
+}
+
+.wrap{max-width:1200px;margin:auto;padding:22px}
+
+header{
+position:sticky;top:0;z-index:40;
+background:rgba(11,11,11,);
+backdrop-filter:blur(10px);
+}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;color:var(--accent)}
+nav ul{display:flex;gap:18px;list-style:none}
+nav a{color:#ddd;text-decoration:none}
+.cta{background:var(--accent);padding:10px 14px;border-radius:6px;color:#fff;text-decoration:none}
+
+/* Hero */
+.hero{
+position:relative;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:28px;
+padding:80px 0;
+overflow:hidden;
+}
+.hero-video{
+position:absolute;inset:0;z-index:0;pointer-events:none;
+}
+.video-inner{
+position:absolute;right:0;top:0;bottom:0;width:100%;
+overflow:hidden;
+filter:brightness(1.3);
+}
+.video-inner video{
+width:140%;
+height:140%;
+object-fit:cover;
+transform:translate(-10%,-10%);
+}
+
+.hero .content{position:relative;z-index:2}
+.hero h1{font-size:44px;margin:0 0 12px}
+.hero p{color:var(--muted);max-width:58ch}
+
+.hero-right{
+height:320px;border-radius:12px;
+background:url('https://images.unsplash.com/photo-1549921296-3b9e3f8f37f7?auto=format&fit=crop&w=1200&q=60') center/cover;
+box-shadow:0 10px 30px rgba(0,0,0,.6);
+z-index:2;
+}
+
+/* Biodata */
+.biodata-card{
+display:grid;
+grid-template-columns:300px 1fr;
+gap:30px;
+background:#0f1113;
+padding:28px;
+border-radius:18px;
+}
+.biodata-image img{width:100%;border-radius:16px}
+.role{color:var(--accent);font-weight:600}
+
+/* Grid */
+.section{padding:80px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+background:#111;
+padding:12px;
+border-radius:12px;
+display:flex;
+gap:12px;
+}
+.thumb{width:200px;height:120px;border-radius:8px;background-size:cover;background-position:center}
+
+/* Footer */
+.site-footer{
+background:#0b0b0b;
+margin-top:80px;
+padding:40px 0;
+border-top:1px solid rgba(255,255,255,.08);
+}
+.footer-content{
+max-width:1200px;
+margin:auto;
+padding:0 22px;
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+color:#aaa;
+}
+.footer-links{display:flex;gap:18px}
+.footer-links a{color:#aaa;text-decoration:none}
+.footer-links a:hover{color:#fff}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap nav">
+<div class="logo">ANDRES VIDOZA</div>
+<nav>
+<ul>
+<li><a href="#videos">Day in the life</a></li>
+<li><a href="#desk">Desk setup</a></li>
+<li><a href="#reviews">Reviews</a></li>
+</ul>
+</nav>
+<a class="cta" href="https://www.youtube.com/@andresvidoza">YouTube</a>
+</div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+<div class="hero-video">
+<div class="video-inner">
+<video autoplay muted loop playsinline>
+<source src="How I Made the S25 Ultra Way More Efficient....mp4" type="video/mp4">
+</video>
+</div>
+</div>
+
+<div class="content">
+<h1>TELLING A STORY WITH TECH.</h1>
+<p>Premium content for creators — honest reviews, workflows and cinematic edits.</p>
+</div>
+
+<div class="hero-right"></div>
+</section>
+
+<section class="section">
+<div class="biodata-card">
+<div class="biodata-image">
+<img src="andrea.jpg">
+</div>
+<div>
+<h3>Andres Vidoza</h3>
+<p class="role">Tech Reviewer · Videographer · Content Creator</p>
+
+<p>Creates cinematic tech content focused on real-world use.</p>
+<p>His goal is to help people maximise their devices.</p>
+<p>Dream: Start his own studio.</p>
+
+<p>YouTube: https://www.youtube.com/@andresvidoza</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+<div class="footer-content">
+<p>© 2025 Andres Vidoza</p>
+<div class="footer-links">
+<a href="#">Privacy</a>
+<a href="#">Legal</a>
+<a href="#">Contacts</a>
+</div>
+</div>
+</footer>
+
+</body>
+</html>

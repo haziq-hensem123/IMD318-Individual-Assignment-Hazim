@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Youtuber — Demo</title>
+
+  <meta name="description" content="Cinematic tech reviews, creator workflows, desk setups and storytelling tips.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+  --accent:#ff3b3b;
+  --dark:#0c1b2a;
+  --card-bg:#12263a;
+  --muted:#9fb3c8;
+  --bg1:#08131f;
+  --bg2:#12263a;
+}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, sans-serif;
+      background:linear-gradient(150deg,var(--bg1),var(--bg2));
+
+      color:#fff;
+      line-height:1.45;
+    }
+    .wrap{max-width:var(--max-width);margin:auto;padding:22px}
+
+    header{
+      position:sticky;top:0;z-index:40;
+      background:rgba(11,11,11,.7);
+      backdrop-filter:blur(10px);
+    }
+    .nav{display:flex;justify-content:space-between;align-items:center}
+    .logo{font-weight:800;color:var(--accent)}
+    nav ul{display:flex;gap:18px;list-style:none}
+    nav a{color:#ddd;text-decoration:none}
+    .cta{background:var(--accent);padding:10px 14px;border-radius:6px;color:#fff}
+
+#achievements .card{
+  padding:0;
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+}
+
+#achievements .thumb{
+  width:100%;
+  aspect-ratio:16/9; 
+  background-size:cover;
+  background-position:center;
+  position:relative;
+}
+
+#achievements .card-overlay{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:rgba(0,0,0,0.5); 
+  color:#fff;
+  padding:12px;
+}
+
+  
+    .hero{
+      position:relative;
+      display:grid;
+      grid-template-columns:1fr 990px;
+      gap:28px;
+      padding:48px 0;
+      overflow:hidden;
+    }
+    .hero-video{
+      position:absolute;inset:0;z-index:0;pointer-events:none;
+    }
+    .video-inner{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  filter:brightness(1.3);
+}
+    .video-inner video{
+  position:absolute;
+  top:50%;
+  left:50%;
+  min-width:100%;
+  min-height:100%;
+  transform:translate(-50%,-50%);
+  object-fit:cover;
+}
+    .hero .content{position:relative;z-index:2}
+    .hero h1{font-size:44px;margin:0 0 12px}
+    .hero p{color:var(--muted);max-width:58ch}
+    .hero-actions{margin-top:20px;display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none}
+    .btn.primary{background:var(--accent);border:none}
+
+    .hero-right{
+      height:320px;border-radius:12px;overflow:hidden;
+      background:url('https://images.unsplash.com/photo-1549921296-3b9e3f8f37f7?auto=format&fit=crop&w=1200&q=60') center/cover;
+      box-shadow:0 10px 30px rgba(0,0,0,.6)
+    }
+
+
+
+/* Biodata */
+.biodata-card{
+  display:grid;
+  grid-template-columns:300px 1fr;
+  gap:30px;
+  background:var(--card-bg);
+  padding:28px;
+  border-radius:18px;
+}
+.biodata-image img{width:100%;border-radius:16px}
+.role{color:var(--accent);font-weight:600}
+.biodata-list{list-style:none;padding:0;margin-top:16px}
+.biodata-list li{margin-bottom:6px}
+
+
+    .section{padding:80px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
+      padding:12px;border-radius:12px;
+      display:flex;gap:12px;align-items:center
+    }
+    .thumb{width:210px;height:120px;border-radius:8px;background-size:cover;background-position:center}
+
+    .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.75);z-index:80}
+    .lightbox.active{display:flex}
+    .box{width:min(960px,95%);aspect-ratio:16/9;background:#000;border-radius:10px}
+    #lbPlayer iframe{width:100%;height:100%;border:0}
+
+/* Achievements */
+#achievements .card{
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.05);
+}
+
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:640px){
+      .grid{grid-template-columns:1fr}
+      .hero h1{font-size:28px}
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">ANDRES VIDOZA</div>
+    <nav>
+      <ul>
+        <li><a href="#videos">Day in the life</a></li>
+        <li><a href="#desk">Desk setup</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </nav>
+    <a class="cta" href="https://www.youtube.com/@andresvidoza">
+  Youtube
+</a>
+
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <div class="hero-video">
+    <div class="video-inner">
+      <video autoplay muted loop playsinline>
+        <source src="How I Made the S25 Ultra Way More Efficient....mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  
+<div class="content">
+    <h1>TELLING A STORY WITH TECH.</h1>
+    <p>Premium content for creators — honest reviews, workflows and cinematic edits.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#videos">Explore videos</a>
+      
+    </div>
+  </div>
+ </div>
+
+
+  <div class="hero-right"></div>
+</section>
+
+
+
+
+<section id="biodata" class="section biodata" aria-label="Biodata">
+  <h2>About Him</h2>
+
+  <div class="biodata-card">
+    <div class="biodata-image">
+      <img
+        src="andrea.jpg"
+        alt="Profile photo"
+        width="300" height="300"
+        loading="lazy">
+    </div>
+
+    <div class="biodata-content">
+      <h3>Andres Vidoza</h3>
+      <p class="role">Freelance photographer and Videographer · Tech Reviewer · Content creator </p>
+
+      <p class="bio">
+        - create cinematic tech content focused on real-world usage,
+        clean storytelling, and practical workflows for creators.</p>
+        His goal is to educate people about the latest gadgets, functionalities, and advantages so they can maximise their performance.
+      </p>
+
+      <p class="bio">
+        - Start his own studio
+      </p>
+
+
+      <ul class="biodata-list">
+        <li><strong>Location:</strong> United States of America</li>
+        <li><strong>Education Background:</strong> Bachelor's degree in computer science</li>
+        <li><strong>Focus:</strong> Tech, Desk Setup, Reviews</li>
+        <li><strong>X:</strong> andres_vidoza</li>
+        <li><strong>Instagram: </strong> andresvidoza </li>
+        <li><strong>Youtube:</strong> @andresvidoza</li>
+      </ul>
+
+          </div>
+    </div>
+  </div>
+
+<section id="achievements" class="section">
+  <h2>Achievements</h2>
+  <p class="muted">Milestones and recognitions from Andres’s journey as a tech creator.</p>
+
+  <div class="grid">
+
+   <article class="card">
+  <div class="thumb" style="background-image:url('Screenshot (10).png')"></div>
+  <h3>Photoshoot for Porsche</h3>
+</article>
+
+<article class="card">
+  <div class="thumb" style="background-image:url('Screenshot (12).png')"></div>
+  <h3>Bought A ferrari</h3>
+</article>
+
+</article>
+
+     </div>
+</section>
+
+  </div>
+</section>
+</div>
+</section>
+<!-- DAY IN THE LIFE -->
+<section id="videos" class="section">
+  <h2>Day In The Life</h2>
+<p class="muted">Video about how he implements the device for his daily use.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="thumb" style="background-image:url('https://img.youtube.com/vi/r82m_Z8wi6c/maxresdefault.jpg')"></div>
+      <div>
+        <h3>S25 Ultra — 1 Month Later</h3>
+        <p class="muted">Real battery & camera usage.</p>
+        <button class="btn" data-play="r82m_Z8wi6c">Play</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb" style="background-image:url('https://i.ytimg.com/vi/QSluSY2KkPE/hqdefault.jpg')"></div>
+      <div>
+        <h3>Failed Software Engineer Building a Media Company</h3>
+        <p class="muted">Starting a media company.</p>
+        <button class="btn" data-play="QSluSY2KkPE">Play</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb" style="background-image:url('https://i.ytimg.com/vi/WhY-tLhmo2Y/hqdefault.jpg')"></div>
+      <div>
+        <h3>A Day in the Life With iPhone 14 Pro</h3>
+        <p class="muted">Real battery & camera usage.</p>
+        <button class="btn" data-play="WhY-tLhmo2Y">Play</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- DESK SETUP -->
+<section id="desk" class="section">
+  <h2>Desk Setup</h2>
+<p class="muted">Giving inspiration and recommendation about how to decorate our workspace.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="thumb" style="background-image:url('https://img.youtube.com/vi/Xesz-RX1Lhg/maxresdefault.jpg')"></div>
+      <div>
+        <h3>Desk Setup — Minimal</h3>
+        <p class="muted">Clean and productive workspace.</p>
+        <button class="btn" data-play="Xesz-RX1Lhg">Play</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb" style="background-image:url('https://i.ytimg.com/vi/AKjrRcgXtYA/hqdefault.jpg')"></div>
+      <div>
+        <h3>Perfect Home Living Room Makeover</h3>
+        <p class="muted">setup tour.</p>
+        <button class="btn" data-play="AKjrRcgXtYA">Play</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb" style="background-image:url('https://i.ytimg.com/vi/Efqxrio4K7E/hqdefault.jpg')"></div>
+      <div>
+        <h3>Dream Office Room Setup 2025</h3>
+        <p class="muted">Minimal + Cozy.</p>
+        <button class="btn" data-play="Efqxrio4K7E">Play</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- TECH REVIEWS -->
+<section id="reviews" class="section">
+  <h2>Tech Review</h2>
+<p class="muted">Gives an honest opinion about the device by personal experience.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="thumb" style="background-image:url('https://i.ytimg.com/vi/SoX1Z4MXsVA/hqdefault.jpg')"></div>
+      <div>
+        <h3>Life with iPhone 17 Pro Max</h3>
+        <p class="muted">Real camera & Battery life.</p>
+        <button class="btn" data-play="SoX1Z4MXsVA">Play</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb" style="background-image:url('https://i.ytimg.com/vi/VHd8YCnQCCU/hqdefault.jpg')"></div>
+      <div>
+        <h3>Why everyone chooses iPhone over Android</h3>
+        <p class="muted">Real camera & Battery life comparison.</p>
+        <button class="btn" data-play="VHd8YCnQCCU">Play</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb" style="background-image:url('https://i.ytimg.com/vi/h1WAQVyCdxU/hqdefault.jpg')"></div>
+      <div>
+        <h3>ROG Xbox Ally X</h3>
+        <p class="muted">Real world test & use.</p>
+        <button class="btn" data-play="h1WAQVyCdxU">Play</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+</main>
+
+<div class="lightbox" id="lightbox">
+  <div class="box">
+    <div id="lbPlayer"></div>
+  </div>
+</div>
+
+<script>
+const lightbox=document.getElementById('lightbox');
+const lbPlayer=document.getElementById('lbPlayer');
+
+document.querySelectorAll('[data-play]').forEach(btn=>{
+  btn.onclick=()=>{
+    lbPlayer.innerHTML=`<iframe src="https://www.youtube.com/embed/${btn.dataset.play}?autoplay=1" allow="autoplay"></iframe>`;
+    lightbox.classList.add('active');
+  }
+});
+lightbox.onclick=()=>{
+  lightbox.classList.remove('active');
+  lbPlayer.innerHTML='';
+};
+</script>
+
+<footer class="site-footer">
+  <div class="footer-content">
+    <p>Copyright © 2025 Andrea Vidoza develope by Ahmad Hazim (IMD318)</p>
+
+    
+       </div>
+  </div>
+</footer>
+
+</body>
+</html>
